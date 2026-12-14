@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fidaegua · Desenvolvimento de software</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3rem 6%;max-width:1140px;background:#101820;color:#f5f5eb;font:17px/1.55 system-ui}nav,footer{display:flex;justify-content:space-between;align-items:center}a,small,b{color:#94efd2}a{text-underline-offset:5px}h1{font-size:clamp(45px,7vw,88px);letter-spacing:-.06em;line-height:1.03;margin:70px 0 28px}p{color:#bfccd3;max-width:54ch}section{margin:60px 0 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:18px}article{border:1px solid #41515a;border-radius:22px;padding:28px}article:first-child{background:#193139}h2{letter-spacing:-.04em;font-size:30px;margin:16px 0}small,b{font:600 14px monospace}button{cursor:pointer;border:0;border-radius:9px;background:#94efd2;color:#10232c;font:bold 16px monospace;padding:12px 20px;margin-right:8px}button:hover{background:white}output{display:block;margin:14px 0 28px;color:white}footer{border-top:1px solid #41515a;padding-top:25px;gap:18px;flex-wrap:wrap}
+</style>
+<nav><b>@fidaegua</b><a href="https://github.com/fidaegua">GitHub ↗</a></nav>
+<main><h1>Uma fila, duas formas<br>de consultar.</h1>
+<p>Desenvolvo interfaces e APIs. Nestes dois protótipos, explorei como mostrar a quem espera o que acontece depois de retirar uma senha.</p>
+<section>
+<article><small>01 / FLUTTER + DART</small><h2>Consulta por voz e texto</h2>
+<p>No app, fala e teclado usam a mesma regra de consulta. Experimente uma simulação em JavaScript com duas senhas fictícias.</p>
+<button>A12</button><button>B20</button>
+<output aria-live="polite">Escolha uma senha acima.</output>
+<a href="https://github.com/fidaegua/1r2j">Ver app e testes ↗</a></article>
+<article><small>02 / PYTHON + FASTAPI</small><h2>Totem de atendimento</h2>
+<p>O painel web consulta uma fila simulada. A API separa a consulta da senha das perguntas sobre a espera.</p>
+<p>Os registros fictícios ficam em um módulo próprio, o que permite estudar mudanças na fila sem conectar o protótipo a um hospital.</p>
+<a href="https://github.com/fidaegua/totem-unimed">Explorar a API ↗</a></article>
+</section></main>
+<footer><span>Outros trabalhos</span><a href="https://github.com/fidaegua/INFO3-BD2">Consultas SQL em notebooks ↗</a></footer>
+<script>
+const queue={A12:'Guichê 3',B20:'Aguarde a chamada'};
+for(const button of document.querySelectorAll('button')){
+  button.onclick=()=>document.querySelector('output').textContent=button.textContent+' · '+queue[button.textContent];
+}
+</script></html>
